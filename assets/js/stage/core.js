@@ -157,6 +157,7 @@ export function init(stageEl, { onCaption } = {}) {
     ready = false;
     pause();
     stageEl.classList.add('no-webgl');
+    window.dispatchEvent(new CustomEvent('site:webgl', { detail: { ok: false } }));
     layer.hidden = true;
     canvas.remove();
     onCaption?.('');
@@ -173,6 +174,7 @@ export function init(stageEl, { onCaption } = {}) {
     if (!context) { fallback(); return { setAct, setVisible, approach, command() {}, destroy }; }
     renderer = new THREE.WebGLRenderer({ canvas, context, antialias: true, alpha: true });
   } catch (error) { fallback(error); return { setAct, setVisible, approach, command() {}, destroy }; }
+  window.dispatchEvent(new CustomEvent('site:webgl', { detail: { ok: true } }));
   renderer.setClearColor(0x000000, 0);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
